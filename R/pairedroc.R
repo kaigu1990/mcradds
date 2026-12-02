@@ -82,7 +82,7 @@ aucTest <- function(x, y,
 
   refroc <- pROC::roc(response, x, ...)
   testroc <- suppressMessages(pROC::roc(response, y, ...))
-  paircov <- pROC::cov(refroc, testroc)
+  paircov <- pROC::cov(refroc, testroc, paired = TRUE)
   refvar <- pROC::var(refroc)
   testvar <- pROC::var(testroc)
 
